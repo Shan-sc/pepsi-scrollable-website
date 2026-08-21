@@ -1,15 +1,252 @@
 @import "tailwindcss";
 
+@theme {
+  --color-cola-50: #eef5ff;
+  --color-cola-100: #dbe8ff;
+  --color-cola-200: #bdd6ff;
+  --color-cola-300: #90baff;
+  --color-cola-400: #5c93ff;
+  --color-cola-500: #3670f5;
+  --color-cola-600: #1f52e0;
+  --color-cola-700: #1740bd;
+  --color-cola-800: #14349a;
+  --color-cola-900: #0d2a7a;
+  --color-cola-950: #061844;
+  --color-pep-red: #e32934;
+  --color-pep-red-dark: #b81122;
+  --color-pep-ice: #dff1ff;
+  --color-pep-cream: #f4efe6;
+}
+
 :root {
-  color: #f5f5f4;
-  background: #0c0a09;
-  font-family: "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
+  background: #061844;
+  color: #f8fafc;
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 * {
   box-sizing: border-box;
+}
+
+::selection {
+  background: #e32934;
+  color: #ffffff;
+}
+
+/* Scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #e32934, #1f52e0, #ffffff);
+  z-index: 70;
+  transform-origin: left;
+  border-radius: 0 2px 2px 0;
+}
+
+/* ---------------- Reveal-on-scroll ---------------- */
+.reveal {
+  opacity: 0;
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-up {
+  transform: translateY(48px);
+}
+.reveal-left {
+  transform: translateX(-56px);
+}
+.reveal-right {
+  transform: translateX(56px);
+}
+.reveal-zoom {
+  transform: scale(0.9);
+}
+.reveal-fade {
+  transform: none;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------------- Floating bubbles (hero) ---------------- */
+.bubble {
+  position: absolute;
+  bottom: -10vh;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(255, 255, 255, 0.4),
+    rgba(255, 255, 255, 0.04) 68%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  animation: bubble-rise linear infinite;
+}
+@keyframes bubble-rise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(-125vh) scale(1.18);
+    opacity: 0;
+  }
+}
+
+/* ---------------- Gentle float ---------------- */
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+/* ---------------- Abstract swirl (original globe motif) ---------------- */
+.swirl {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    transparent 22%,
+    rgba(255, 255, 255, 0.9) 23%,
+    rgba(255, 255, 255, 0.9) 34%,
+    transparent 35%
+  ),
+  radial-gradient(
+    circle at 50% 50%,
+    transparent 42%,
+    rgba(227, 41, 52, 0.95) 43%,
+    rgba(227, 41, 52, 0.95) 55%,
+    transparent 56%
+  );
+  filter: blur(0.4px);
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+/* ---------------- Soda can ---------------- */
+.soda-can {
+  position: relative;
+  width: 122px;
+  height: 214px;
+  border-radius: 11px 11px 18px 18px;
+  transform: rotateX(9deg) rotateY(-9deg);
+  transform-style: preserve-3d;
+  box-shadow: 0 32px 60px -22px rgba(0, 0, 0, 0.6);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.soda-can:hover {
+  transform: rotateX(3deg) rotateY(-3deg) translateY(-10px);
+}
+.soda-can::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 16px;
+  border-radius: 11px 11px 0 0;
+  background: linear-gradient(180deg, #eef3f8, #a8bccd);
+  z-index: 3;
+}
+.soda-can::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+  border-radius: 0 0 18px 18px;
+  background: linear-gradient(180deg, #9fb4c8, #e6edf3);
+  z-index: 3;
+}
+.soda-can .sheen {
+  position: absolute;
+  top: 16px;
+  bottom: 14px;
+  left: 13%;
+  width: 10%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.6),
+    rgba(255, 255, 255, 0.06)
+  );
+  filter: blur(2px);
+  z-index: 4;
+  border-radius: 999px;
+}
+.soda-can .label {
+  position: absolute;
+  top: 30px;
+  bottom: 28px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  padding: 6px;
+  overflow: hidden;
+}
+
+/* ---------------- Marquee ---------------- */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 26s linear infinite;
+}
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------------- Reduced motion ---------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .bubble,
+  .float,
+  .marquee {
+    animation: none !important;
+  }
 }
